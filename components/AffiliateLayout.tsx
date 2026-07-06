@@ -1,0 +1,234 @@
+import React from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import {
+    LayoutDashboard,
+    Users,
+    Wallet,
+    TrendingUp,
+    ExternalLink,
+    Library,
+    LogOut,
+    Star,
+    Menu,
+    X,
+    Settings,
+    ShieldAlert,
+    CreditCard,
+    Sparkles,
+    CheckCircle,
+    ShoppingBag
+} from 'lucide-react';
+import { supabase } from '../lib/supabase';
+import { useAuth } from './AuthContext';
+import { useCart } from './CartContext';
+import { ORGANIZATION_ID } from '../lib/config';
+import toast from 'react-hot-toast';
+
+interface AffiliateLayoutProps {
+    children: React.ReactNode;
+}
+
+const AffiliateLayout: React.FC<AffiliateLayoutProps> = ({ children }) => {
+    const location = useLocation();
+    const { user, profile } = useAuth();
+    const { clearCart } = useCart();
+    const [isSidebarOpen, setIsSidebarOpen] = React.useState(false);
+    const [affiliate, setAffiliate] = React.useState<any>(null);
+    const [asaasWalletId, setAsaasWalletId] = React.useState<string | null>(null);
+    const [loadingAff, setLoadingAff] = React.useState(true);
+
+    React.useEffect(() => {
+        if (!user) {
+            setLoadingAff(false);
+            return;
+        }
+
+        const fetchAffStatus = async () => {
+            try {
+                const { data } = await supabase
+                    .from('affiliates')
+                    .select('*')
+                    .eq('user_id', user.id)
+                    .eq('organization_id', ORGANIZATION_ID)
+                    .maybeSingle();
+                if (data) {
+                    setAffiliate(data);
+                }
+
+                // Query asaas_wallet_id from user_settings
+                const { data: settingsData } = await supabase
+                    .from('user_settings')
+                    .select('asaas_wallet_id')
+                    .eq('user_id', user.id)
+                    .eq('organization_id', ORGANIZATION_ID)
+                    .maybeSingle();
+
+                if (settingsData) {
+                    setAsaasWalletId(settingsData.asaas_wallet_id || null);
+                }
+            } catch (err) {
+                console.error('Error fetching affiliate status:', err);
+            } finally {
+                setLoadingAff(false);
+            }
+        };
+
+        fetchAffStatus();
+    }, [user]);
+
+    const isBlocked = false;
+
+    const handleLogout = async () => {
+        try {
+            const { error } = await supabase.auth.signOut();
+            if (error) throw error;
+            toast.success('Sessão encerrada com sucesso!');
+        } catch (error: any) {
+            toast.error('Erro ao sair do sistema.');
+        }
+    };
+
+    const menuItems = [];
+    if (profile?.role === 'affiliate' || profile?.role === 'admin_master' || profile?.role === 'admin_op') {
+        menuItems.push(
+            { label: 'Dashboard', icon: LayoutDashboard, path: '/afiliado/dashboard' },
+            { label: 'Área do Cliente', icon: ShoppingBag, path: '/cliente/compras' },
+            { label: 'Indicações', icon: Users, path: '/afiliado/referrals' },
+            { label: 'Financeiro', icon: Wallet, path: '/afiliado/financial' },
+            { label: 'Relatórios', icon: TrendingUp, path: '/afiliado/reports' },
+            { label: 'Materiais', icon: Library, path: '/afiliado/materials' },
+            { label: 'Configurações', icon: Settings, path: '/afiliado/settings' },
+        );
+    } else {
+        menuItems.push(
+            { label: 'Área do Cliente', icon: ShoppingBag, path: '/cliente/compras' },
+            { label: 'Configurações', icon: Settings, path: '/afiliado/settings' },
+        );
+    }
+
+    return (
+        <div className="min-h-screen bg-[#F8FAFC] flex flex-col lg:flex-row overflow-x-hidden">
+            {/* Mobile Header */}
+            <header className="lg:hidden h-16 bg-[#0B1221] px-4 flex items-center justify-between sticky top-0 z-30 shadow-md">
+                <Link to="/" onClick={() => setIsSidebarOpen(false)}>
+                    <div className="bg-[#1F1932] px-3 py-1.5 rounded-xl flex items-center justify-center">
+                        <img src="https://allvity.com.br/wp-content/uploads/sites/7470/2025/07/logo-allvity.png" alt="Allvity Logo" className="h-6 w-auto" />
+                    </div>
+                </Link>
+                <button
+                    onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                    className="p-2 text-white hover:text-[#543E98] transition-colors"
+                >
+                    {isSidebarOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                </button>
+            </header>
+
+            {/* Sidebar Overlay */}
+            {isSidebarOpen && (
+                <div
+                    className="fixed inset-0 bg-[#0B1221]/60 backdrop-blur-sm z-40 lg:hidden"
+                    onClick={() => setIsSidebarOpen(false)}
+                />
+            )}
+
+            {/* Sidebar */}
+            <aside className={`
+                w-72 bg-[#0B1221] flex flex-col p-6 text-white shrink-0 fixed h-full z-50 transition-transform duration-300 lg:translate-x-0 lg:static lg:h-auto
+                ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}
+            `}>
+                <div className="mb-12 px-2 flex items-center justify-between">
+                    <Link to="/">
+                        <div className="bg-[#1F1932] px-3 py-2.5 rounded-2xl flex items-center justify-center">
+                            <img src="https://allvity.com.br/wp-content/uploads/sites/7470/2025/07/logo-allvity.png" alt="Allvity Logo" className="h-8 w-auto" />
+                        </div>
+                    </Link>
+                </div>
+
+                <nav className="flex-grow space-y-2">
+                    {menuItems.map((item) => {
+                        const isActive = location.pathname === item.path;
+                        return (
+                            <Link
+                                key={item.label}
+                                to={item.path}
+                                onClick={() => setIsSidebarOpen(false)}
+                                className={`flex items-center gap-3 px-4 py-3 rounded-xl font-bold transition-all group ${isActive
+                                    ? 'bg-[#543E98]/10 text-[#543E98]'
+                                    : 'text-slate-400 hover:text-white hover:bg-white/5'
+                                    }`}
+                            >
+                                <item.icon className={`w-5 h-5 ${isActive ? 'text-[#543E98]' : 'group-hover:text-[#543E98]'}`} />
+                                {item.label}
+                            </Link>
+                        );
+                    })}
+                </nav>
+
+                <div className="mt-auto space-y-4">
+                    <div className="p-4 bg-white/5 rounded-2xl border border-white/10">
+                        <p className="text-xs text-slate-400 font-bold uppercase tracking-wider mb-2">Usuário</p>
+                        <p className="text-sm font-medium truncate mb-4">{user?.email}</p>
+                        <button
+                            onClick={handleLogout}
+                            className="w-full flex items-center gap-2 px-3 py-2 bg-red-500/10 text-red-400 hover:bg-red-500 hover:text-white rounded-xl text-xs font-black transition-all"
+                        >
+                            <LogOut className="w-4 h-4" />
+                            SAIR DO SISTEMA
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            {/* Main Content */}
+            <main className="flex-grow p-4 md:p-8 lg:p-12 overflow-y-auto">
+                {loadingAff ? (
+                    <div className="min-h-[60vh] flex items-center justify-center">
+                        <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#543E98]"></div>
+                    </div>
+                ) : isBlocked ? (
+                    <div className="max-w-3xl mx-auto py-12 px-4">
+                        <div className="bg-white rounded-[3rem] shadow-xl border border-slate-100 p-8 md:p-12 relative overflow-hidden">
+                            <div className="absolute top-0 left-0 w-full h-2 bg-gradient-to-r from-[#543E98] to-[#C5A85A]"/>
+                            
+                            <div className="flex flex-col items-center text-center">
+                                <div className="w-20 h-20 rounded-3xl flex items-center justify-center mb-8 bg-amber-50 text-amber-500">
+                                    <ShieldAlert className="w-10 h-10 animate-bounce" />
+                                </div>
+                                <h2 className="text-3xl font-black text-[#0B1221] mb-4">
+                                    Chave da Carteira Asaas Obrigatória
+                                </h2>
+                                
+                                <p className="text-slate-500 font-medium text-sm max-w-xl leading-relaxed mb-8">
+                                    Seja bem-vindo à Allvity! Para liberar o seu link de indicações, divulgar os produtos e começar a receber suas comissões direto na sua conta, é obrigatório preencher a sua **Chave da Carteira** (Wallet ID) do Asaas.
+                                </p>
+
+                                <div className="w-full bg-slate-50 rounded-2xl p-6 border border-slate-100/50 mb-10 text-left space-y-4">
+                                    <div className="flex items-center gap-3">
+                                        <CheckCircle className="w-5 h-5 text-emerald-500 shrink-0" />
+                                        <span className="text-xs font-bold text-slate-700 uppercase tracking-wide">Cadastro gratuito na plataforma Asaas</span>
+                                    </div>
+                                    <div className="flex items-center gap-3">
+                                        <CheckCircle className="w-5 h-5 text-[#543E98] shrink-0" />
+                                        <span className="text-xs font-bold text-slate-700 uppercase tracking-wide">Ativação automática do link de indicação</span>
+                                    </div>
+                                </div>
+
+                                <Link
+                                    to="/afiliado/settings?tab=bank"
+                                    className="w-full bg-[#0B1221] text-white py-5 rounded-2xl font-black text-xs uppercase tracking-widest hover:bg-[#543E98] transition-all flex items-center justify-center gap-3 shadow-xl hover:shadow-[#543E98]/20 text-center"
+                                >
+                                    <Settings className="w-5 h-5" />
+                                    CONFIGURAR CHAVE ASAAS
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                ) : (
+                    children
+                )}
+            </main>
+        </div>
+    );
+};
+
+export default AffiliateLayout;
