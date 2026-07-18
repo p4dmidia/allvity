@@ -33,8 +33,8 @@ const ForgotPasswordPage: React.FC = () => {
             <div className="max-w-md w-full">
                 {/* Header/Logo Area */}
                 <div className="text-center mb-10">
-                    <div className="inline-flex items-center justify-center mb-6">
-                        <img src="/assets/logo.png" alt="Clube do Seu Bolso" className="h-24 w-auto drop-shadow-sm" />
+                    <div className="inline-flex items-center justify-center mb-6 bg-[#1F1932] px-8 py-4 rounded-[2rem] shadow-sm">
+                        <span className="font-['Manrope'] font-black text-2xl tracking-[0.25em] text-white uppercase">ALLVITY</span>
                     </div>
                     <h1 className="text-3xl font-black text-[#0B1221]">Recuperar Senha</h1>
                     <p className="text-slate-500 mt-2">Enviaremos um link de redefinição para o seu e-mail.</p>

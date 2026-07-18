@@ -44,8 +44,8 @@ const ResetPasswordPage: React.FC = () => {
         <div className="min-h-[80vh] flex items-center justify-center bg-slate-50 py-20 px-4">
             <div className="max-w-md w-full">
                 <div className="text-center mb-10">
-                    <div className="inline-flex items-center justify-center mb-6">
-                        <img src="/assets/logo.png" alt="Clube do Seu Bolso" className="h-24 w-auto drop-shadow-sm" />
+                    <div className="inline-flex items-center justify-center mb-6 bg-[#1F1932] px-8 py-4 rounded-[2rem] shadow-sm">
+                        <span className="font-['Manrope'] font-black text-2xl tracking-[0.25em] text-white uppercase">ALLVITY</span>
                     </div>
                     <h1 className="text-3xl font-black text-[#0B1221]">Nova Senha</h1>
                     <p className="text-slate-500 mt-2">Crie uma nova senha segura para sua conta.</p>

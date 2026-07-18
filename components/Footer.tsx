@@ -8,7 +8,9 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-16 mb-20">
           <div className="lg:col-span-1">
             <div className="mb-8">
-              <img src="https://allvity.com.br/wp-content/uploads/sites/7470/2025/07/logo-allvity.png" alt="Allvity Logo" className="h-8 w-auto" />
+              <Link to="/" className="inline-block">
+                <span className="font-['Manrope'] font-black text-2xl tracking-[0.25em] text-white uppercase">ALLVITY</span>
+              </Link>
             </div>
             <p className="text-white/50 text-sm leading-relaxed mb-8">
               Elevando o padrão da longevidade humana através da biotecnologia e curadoria científica.

@@ -124,8 +124,8 @@ const LoginPage: React.FC = () => {
             <div className="max-w-md w-full">
                 {/* Header/Logo Area */}
                 <div className="text-center mb-10">
-                    <div className="inline-flex items-center justify-center mb-6 bg-[#1F1932] px-6 py-4 rounded-[2rem] shadow-sm">
-                        <img src="https://allvity.com.br/wp-content/uploads/sites/7470/2025/07/logo-allvity.png" alt="Allvity Logo" className="h-12 w-auto drop-shadow-sm" />
+                    <div className="inline-flex items-center justify-center mb-6 bg-[#1F1932] px-8 py-4 rounded-[2rem] shadow-sm">
+                        <span className="font-['Manrope'] font-black text-2xl tracking-[0.25em] text-white uppercase">ALLVITY</span>
                     </div>
                     <h1 className="text-3xl font-black text-[#0B1221]">Bem-vindo de volta!</h1>
                     <p className="text-slate-500 mt-2">Acesse sua conta para gerenciar seus negócios.</p>

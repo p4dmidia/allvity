@@ -111,8 +111,8 @@ const AffiliateLayout: React.FC<AffiliateLayoutProps> = ({ children }) => {
             {/* Mobile Header */}
             <header className="lg:hidden h-16 bg-[#0B1221] px-4 flex items-center justify-between sticky top-0 z-30 shadow-md">
                 <Link to="/" onClick={() => setIsSidebarOpen(false)}>
-                    <div className="bg-[#1F1932] px-3 py-1.5 rounded-xl flex items-center justify-center">
-                        <img src="https://allvity.com.br/wp-content/uploads/sites/7470/2025/07/logo-allvity.png" alt="Allvity Logo" className="h-6 w-auto" />
+                    <div className="bg-[#1F1932] px-4 py-2 rounded-xl flex items-center justify-center">
+                        <span className="font-['Manrope'] font-black text-lg tracking-[0.25em] text-white uppercase">ALLVITY</span>
                     </div>
                 </Link>
                 <button
@@ -138,8 +138,8 @@ const AffiliateLayout: React.FC<AffiliateLayoutProps> = ({ children }) => {
             `}>
                 <div className="mb-12 px-2 flex items-center justify-between">
                     <Link to="/">
-                        <div className="bg-[#1F1932] px-3 py-2.5 rounded-2xl flex items-center justify-center">
-                            <img src="https://allvity.com.br/wp-content/uploads/sites/7470/2025/07/logo-allvity.png" alt="Allvity Logo" className="h-8 w-auto" />
+                        <div className="bg-[#1F1932] px-4 py-3 rounded-2xl flex items-center justify-center">
+                            <span className="font-['Manrope'] font-black text-xl tracking-[0.25em] text-white uppercase">ALLVITY</span>
                         </div>
                     </Link>
                 </div>

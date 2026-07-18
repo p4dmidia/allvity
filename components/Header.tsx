@@ -25,7 +25,7 @@ const Header: React.FC = () => {
       <div className="max-w-container-max mx-auto px-gutter flex items-center justify-between h-20">
         {/* Logo */}
         <Link to="/" className="flex items-center" onClick={() => setIsMenuOpen(false)}>
-          <img src="https://allvity.com.br/wp-content/uploads/sites/7470/2025/07/logo-allvity.png" alt="Allvity Logo" className="h-8 w-auto" />
+          <span className="font-['Manrope'] font-black text-2xl tracking-[0.25em] text-primary uppercase">ALLVITY</span>
         </Link>
 
         {/* Menu Desktop */}
